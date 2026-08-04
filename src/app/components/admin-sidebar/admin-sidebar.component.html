@@ -18,8 +18,9 @@
       }
 
       @if (item.children && item.children.length > 0) {
+        <!-- bg-primary-fixed -->
         <div class="group">
-          <div dropdown class="flex items-center gap-2 px-2 py-1 bg-primary-fixed text-on-primary-fixed rounded-sm cursor-pointer mb-1">
+          <div dropdown class="flex items-center gap-2 px-2 py-1 hover:bg-surface-container-highest text-on-primary-fixed rounded-sm cursor-pointer mb-1">
           <span class="material-symbols-outlined text-[14px]">expand_more</span>
           <span class="material-symbols-outlined text-[16px]">{{item.icon}}</span>
           <span class="text-[12px] font-medium">{{item.displayText}}</span>
@@ -38,11 +39,5 @@
       }
     }
   
-  <!-- <div class="flex items-center gap-2 px-2 py-1 hover:bg-surface-container-highest rounded-sm cursor-pointer mt-1">
-    <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-    <span class="material-symbols-outlined text-[16px]">folder</span>
-    <span class="text-[12px] text-on-surface">assets</span>
-  </div> -->
-
   </div>
 </aside>

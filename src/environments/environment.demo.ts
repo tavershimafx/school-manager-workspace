@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  BASE_URL: "https://scmdemobackend.rushcoq.net",
-  DASHBOARD_URL: "https://scmdemobackend.rushcoq.net"
+  BASE_URL: "https://scmdemoworkspacebackend.rushcoq.net",
+  DASHBOARD_URL: "https://scmdemoworkspacebackend.rushcoq.net"
 };

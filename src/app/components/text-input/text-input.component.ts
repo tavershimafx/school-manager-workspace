@@ -23,7 +23,7 @@ export class TextInputComponent implements ControlValueAccessor {
   /**
    * A flag which determines to use the smaller y padding or wider one. Defaults to false
    */
-  @Input() small = true
+  @Input() small = false
 
   /**
    * A flag to determine if the clear input icon should be visible when the control

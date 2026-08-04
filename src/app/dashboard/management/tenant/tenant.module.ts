@@ -13,6 +13,10 @@ import { NewSubscriptionModal } from './new-subscription/new-subscription.compon
 import { NewTenantModal } from './new-tenant/new-tenant.component';
 import { SubscriptionComponent } from './subscription/subscription.component';
 import { TenantsComponent } from './tenants/tenants.component';
+import { ComponentsModule } from "@components/components.module";
+import { SubPlansComponent } from './sub-plans/sub-plans.component';
+import { NewPlanComponent } from './new-plan/new-plan.component';
+import { ResetPasswordModal } from './modals/reset-pass/reset-pass.component';
 
 const components = [
   AddonComponent,
@@ -21,20 +25,23 @@ const components = [
   NewSubscriptionModal,
   NewTenantModal,
   SubscriptionComponent,
-  TenantsComponent
+  TenantsComponent,
+  SubPlansComponent,
+  NewPlanComponent,
+  ResetPasswordModal
 ]
 
 @NgModule({
   declarations: [ ...components],
   imports: [RouterModule,
-    TenantRoutingModule, 
+    TenantRoutingModule,
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
     ModalsModule,
     DirectivesModule,
-    PipesModule
-    ],
+    PipesModule, 
+    ComponentsModule],
   exports: [],
   providers: [],
 })

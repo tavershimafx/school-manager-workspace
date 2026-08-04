@@ -65,6 +65,10 @@
   
   --color-success: #16a34a;
   --color-warning: #d97706;
+  /**
+[#2e7d32] green
+[#1b5e20] darker green
+  */
 
   /* Font Families */
   --font-headline: "Inter", ui-sans-serif, system-ui;

@@ -1,0 +1,62 @@
+<div class="relative inline-block text-left select-none">
+  <!-- Trigger Button Box -->
+    @if(label){
+      <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">{{label}}</label>
+    }
+  <div [ngClass]="{'py-1.5': small, 'py-2.5': !small,
+    'border-error focus:ring-error': showValidation && showVal, 
+    'border-success focus:ring-success': showValidation && !showVal,
+    'focus:border-primary focus:ring-primary/20 border-outline-variant/30': !showValidation,
+    'bg-surface-container-low': !light, 
+    'bg-surface-container-lowest': light,
+  }"
+    (click)="toggleDropdown()"
+    (keydown.enter)="toggleDropdown()"
+    (keydown.space)="$event.preventDefault(); toggleDropdown()"
+    class="flex items-center border cursor-pointer px-3 hover:border-outline transition-all"
+    
+    [class.border-outline]="isOpen"
+    role="combobox"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="isOpen"
+    tabindex="0">
+    @if(icon){
+    <span class="material-symbols-outlined !text-sm text-outline mr-2">{{ icon }}</span>
+    }
+    <span class="text-[11px] text-on-surface-variant font-medium">
+      {{ currentLabel }}
+    </span>
+    <span 
+      class="material-symbols-outlined !text-sm text-outline ml-4 transition-transform duration-200"
+      [class.rotate-180]="isOpen">
+      expand_more
+    </span>
+  </div>
+
+  <!-- Dropdown Menu List -->
+  @if (isOpen) {
+    <ul 
+      class="absolute left-0 min-w-full w-max max-h-60 overflow-y-auto bg-surface-container-low border border-outline-variant/30 rounded-sm shadow-lg z-50 py-1 focus:outline-none"
+      role="listbox">
+      
+      @for (option of options; track option.value) {
+        <li
+          (click)="selectOption(option)"
+          (keydown.enter)="selectOption(option)"
+          class="flex items-center justify-between px-3 py-1.5 text-[11px] text-on-surface-variant cursor-pointer transition-colors hover:bg-outline-variant/10"
+          [class.bg-outline-variant/20]="value === option.value"
+          [class.font-semibold]="value === option.value"
+          role="option"
+          [attr.aria-selected]="value === option.value"
+          tabindex="0">
+          
+          <span>{{ option.value }}</span>
+          
+          @if (value === option.value) {
+            <span class="material-symbols-outlined !text-xs text-outline ml-2">check</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

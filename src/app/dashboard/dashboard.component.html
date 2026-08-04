@@ -8,7 +8,7 @@
           style="font-variation-settings: 'FILL' 1;">deployed_code</span>
         <span class="text-[11px] font-semibold text-on-surface">Workspace IDE</span>
       </div>
-      <nav class="flex gap-4">
+      <!-- <nav class="flex gap-4">
         <div class="inline relative">
           <a class="text-[11px] text-on-surface-variant hover:text-on-surface relative" dropdown>File</a>
           <div
@@ -126,7 +126,7 @@
         <div class="inline">
           <a class="text-[11px] text-on-surface-variant hover:text-on-surface">Help</a>
         </div>
-      </nav>
+      </nav> -->
     </div>
     <div class="flex items-center gap-3">
       <div
@@ -283,7 +283,7 @@
   <main class="flex-1 flex overflow-hidden">
 
     <!-- SideNavBar (Activity Bar) -->
-    <aside
+    <!-- <aside
       class="w-12 bg-surface-container-low border-r border-outline-variant/10 flex flex-col items-center py-4 gap-4">
       <div class="relative group cursor-pointer">
         <span class="material-symbols-outlined text-primary"
@@ -303,7 +303,7 @@
         <span
           class="material-symbols-outlined text-on-surface-variant hover:text-on-surface cursor-pointer">settings</span>
       </div>
-    </aside>
+    </aside> -->
     <admin-sidebar [items]="userProfile()?.navigations"></admin-sidebar>
     <!-- Editor Canvas -->
     <section class="flex-1 flex flex-col bg-surface-container-lowest overflow-hidden">
@@ -311,13 +311,13 @@
       <div class="h-9 flex items-center bg-surface-container-high no-scrollbar">
         <div class="flex h-full items-end">
           @for (tb of Array.from(workspaceManager.tabs().values()); track $index) {
-          <div (click)="workspaceManager.gotoTab(tb.tabId)"
+          <div (click)="workspaceManager.gotoTab(tb.tabId)" [title]="tb?.name"
           [ngClass]="{'bg-surface-container-lowest border-t-2 border-primary': tb.tabId == workspaceManager.activeTabContext?.tabId,
             'hover:bg-surface-dim border-r border-outline-variant/10': tb.tabId != workspaceManager.activeTabContext?.tabId
           }"
-            class="px-4 py-2 flex items-center gap-2 cursor-pointer h-full">
+            class="px-4 py-2 flex items-center gap-2 cursor-pointer h-full max-w-[170px]">
             <span class="material-symbols-outlined text-[16px] text-primary">terminal</span>
-            <span class="text-[11px] font-bold text-on-surface">{{tb.name}}</span>
+            <span class="text-[11px] font-bold text-on-surface truncate">{{tb.name}}</span>
             <span (click)="workspaceManager.closeTab(tb.tabId)"
               class="material-symbols-outlined text-[14px] text-outline hover:text-on-surface">close</span>
           </div>
@@ -335,7 +335,7 @@
 
         @if(showNotification()){
 
-        <div class="fixed top-6 right-6 flex flex-col gap-4 w-full max-w-sm pointer-events-auto"
+        <div class="fixed top-6 right-6 flex flex-col gap-4 w-full max-w-sm pointer-events-auto z-101"
           data-purpose="notification-stack" (mouseenter)="onMouseEnter()" (mouseleave)="onMouseLeave()">
 
           <div class="relative overflow-hidden p-3 rounded flex gap-3 items-center shadow-lg border" [ngClass]="{
@@ -398,7 +398,7 @@
 
   </main>
   <!-- Status Bar (BottomNavBar) -->
-  <footer
+  <!-- <footer
     class="h-6 bg-gradient-to-r from-primary to-primary-container text-on-primary flex items-center justify-between px-3 select-none">
     <div class="flex items-center gap-4 h-full">
       <div class="flex items-center gap-2 hover:bg-white/10 px-2 h-full cursor-pointer transition-colors">
@@ -433,5 +433,5 @@
         <span class="material-symbols-outlined text-[14px]">notifications</span>
       </div>
     </div>
-  </footer>
+  </footer> -->
 </body>

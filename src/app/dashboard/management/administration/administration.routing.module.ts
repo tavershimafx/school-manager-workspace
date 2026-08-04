@@ -10,6 +10,7 @@ const routes: Routes = [
     { path: "", component: UsersComponent },
     { path: "users", component: UsersComponent },
     { path: "new-user", component: NewUserComponent },
+    { path: "update-user", component: NewUserComponent },
     { path: "roles", component: RolesComponent },
     { path: "new-role", component: NewRoleComponent },
     { path: "audit-logs", component: AuditLogsComponent },

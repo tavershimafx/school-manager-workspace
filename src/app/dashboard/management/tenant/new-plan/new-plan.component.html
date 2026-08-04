@@ -1,0 +1,96 @@
+<div class="flex-1 overflow-y-auto p-8 max-w-5xl mx-auto w-full">
+  <header class="mb-8">
+    <h1 class="text-xl font-bold tracking-tight text-on-surface mb-1">Create Subscription Plan</h1>
+    <p class="text-xs text-on-surface-variant">Configure permissions and access levels for system resources.</p>
+  </header>
+  <form class="space-y-8" [formGroup]="planForm" (submit)="submitPlan()">
+    <!-- General Information -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <text-input label="Plan Name" placeholder="e.g. Baic, Standard, Premium" formControlName="name"
+        [showValidation]="isSubmitting" [light]="true"></text-input>
+
+      <select-input [options]="statuses()" label="Status" formControlName="status"
+        [showValidation]="isSubmitting"></select-input>
+
+      <div class="md:col-span-2 space-y-2">
+        <label
+          class="block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Description</label>
+        <textarea formControlName="description"
+          class="w-full bg-surface-container-lowest border border-outline-variant/30 rounded-sm px-3 py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none transition-all"
+          placeholder="Describe the the purpose and criteria for this plan" rows="2"></textarea>
+      </div>
+    </section>
+    <!-- Permissions Grid -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">
+          Assign Resources to plan
+        </label>
+        <div class="flex items-center space-x-4">
+          <button class="text-[0.6875rem] text-primary hover:underline">Check All</button>
+          <button class="text-[0.6875rem] text-on-surface-variant hover:underline">Uncheck All</button>
+        </div>
+      </div>
+      <div class="border border-outline-variant/20 rounded overflow-hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant/20">
+              <th class="px-4 py-3 text-[0.6875rem] font-bold text-on-surface-variant uppercase tracking-wider w-1/4">
+                Resource</th>
+              <th colspan="6"
+                class="px-4 py-3 text-[0.6875rem] font-bold text-on-surface-variant uppercase tracking-wider">
+                Description</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/10">
+            @for (rss of resources; track $index) {
+            @if(rss.children && rss.children.length > 0){
+            <tr class="bg-surface-container-low/50">
+              <td colspan="7"
+                class="px-4 py-2 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">
+                <input [(ngModel)]="rss.selected" [ngModelOptions]="{standalone: true}"
+                  class="rounded-sm text-primary focus:ring-primary/20 h-4 w-4 border-outline-variant/40"
+                  type="checkbox">
+                {{rss.name| sentencecase}}
+              </td>
+            </tr>
+            @for (child of rss.children; track $index) {
+            <tr class="hover:bg-surface-container-low transition-colors">
+              <td class="px-4 py-3 text-sm font-medium pl-8">
+                <input [(ngModel)]="child.selected" [ngModelOptions]="{standalone: true}"
+                  class="rounded-sm text-primary focus:ring-primary/20 h-4 w-4 border-outline-variant/40"
+                  type="checkbox">
+                {{child.name| sentencecase}}
+              </td>
+              <td class="px-4 py-3" colspan="6">
+                <p class="text-xs text-on-surface-variant">{{child.description}}
+                </p>
+              </td>
+            </tr>
+            }
+            }@else {
+            <tr class="hover:bg-surface-container-low transition-colors">
+              <td class="px-4 py-3 text-sm font-medium">
+                <input
+                  class="rounded-sm text-primary focus:ring-primary/20 h-4 w-4 border-outline-variant/40"
+                  type="checkbox" [(ngModel)]="rss.selected" [ngModelOptions]="{standalone: true}" />
+                  {{rss.name | sentencecase}}</td>
+              <td class="px-4 py-3 text-center">{{rss.description}}</td>
+            </tr>
+            }
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <!-- Sticky Actions -->
+    <footer class="flex items-center justify-end space-x-3 pt-6 border-t border-outline-variant/10">
+      <button type="button" routerLink="/dashboard/mgmt/tenants/sub-plans"
+        class="px-6 py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-high transition-colors font-semibold text-xs border border-outline-variant/30">Cancel</button>
+      <button type="submit"
+        class="px-6 py-2 rounded-sm bg-primary text-white hover:brightness-110 transition-all font-semibold text-xs shadow-sm">
+        {{subPlan == undefined? "Create": "Update"}} Plan
+      </button>
+    </footer>
+  </form>
+</div>

@@ -33,22 +33,6 @@ export class DashboardEffects {
                 DashboardActions.userLoaded({ profile: profile }),
         })
     );
-
-   loadStatusesIfNeeded$ = createEffect(() =>
-        createLoadIfNeededEffect<
-            ReturnType<typeof DashboardActions.loadEntityStatus>,
-            any,
-            IKeyValue[]
-        >(this.actions$, this.store, {
-            triggerAction: DashboardActions.loadEntityStatus,
-            selectLoaded: selectors.selectEntityStatusLoaded,
-
-            fetch: () => this.dashboardServices.getEntityStatus(),
-
-            successAction: (options) =>
-                DashboardActions.entityStatusLoaded({ options: options }),
-        })
-    );
     
    loadTenantLogoIfNeeded$ = createEffect(() =>
         createLoadIfNeededEffect<

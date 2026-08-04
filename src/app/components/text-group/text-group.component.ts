@@ -21,6 +21,11 @@ export class TextGroupComponent implements ControlValueAccessor {
   getErrors = getValidationMessages
 
   /**
+   * A flag which determines to use the smaller y padding or wider one. Defaults to false
+   */
+  @Input() small = false
+  
+  /**
    * A flag to determine if the clear input icon should be visible when the control
    * is dirty
    */

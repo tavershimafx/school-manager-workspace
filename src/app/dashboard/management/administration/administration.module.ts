@@ -11,6 +11,7 @@ import { NewUserComponent } from './new-user/new-user.component';
 import { RolesComponent } from './roles/roles.component';
 import { NewRoleComponent } from './new-role/new-role.component';
 import { AuditLogsComponent } from './audit-logs/audit-logs.component';
+import { ComponentsModule } from '@components/components.module';
 
 const components = [
   UsersComponent,
@@ -29,7 +30,8 @@ const components = [
     ReactiveFormsModule,
     ModalsModule,
     DirectivesModule,
-    PipesModule
+    PipesModule,
+    ComponentsModule
     ],
   exports: [],
   providers: [],

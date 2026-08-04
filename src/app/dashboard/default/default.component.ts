@@ -15,6 +15,7 @@ export class DefaultComponent implements IAdminTab, OnInit {
   tabId: number
   data: any
   route: string
+  isActive: boolean;
 
   private readonly store = inject(Store);
   constructor(private router: Router) {
@@ -22,6 +23,7 @@ export class DefaultComponent implements IAdminTab, OnInit {
     const nav = this.router.currentNavigation();
     this.route = nav?.extras.state?.['route'];
     this.tabId = nav?.extras.state?.['tabId'];
+    this.isActive = nav?.extras.state?.['isActive'];
 
     selfRegisterTab(this);
   }

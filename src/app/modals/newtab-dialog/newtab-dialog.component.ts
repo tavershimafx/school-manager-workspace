@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogService } from '@services/dialog-service';
+import { TenantServices } from '../../dashboard/management/tenant/tenant.services';
 
 @Component({
   selector: 'newtab-dialog',
@@ -15,7 +16,7 @@ export class NewTabDialogModal {
     "tenantId": new FormControl("", Validators.compose([Validators.required])),
   })
 
-  constructor(private dialogService: DialogService) {
+  constructor(private dialogService: DialogService, private tenantService: TenantServices) {
   }
 
   closeDialog() {
@@ -29,5 +30,13 @@ export class NewTabDialogModal {
     }else if(this.newTabForm.value.tabType == "SchoolTab" && this.newTabForm.valid){
       this.dialogService.closeDialog(true)
     }
+  }
+
+  private getSchools() {
+    // this.tenantService.getSchools(this.queryForm).subscribe({
+    //   next: res => {
+    //     this.schResult = res
+    //   },
+    // })
   }
 }

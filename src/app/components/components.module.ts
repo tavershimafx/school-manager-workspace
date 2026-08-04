@@ -15,6 +15,7 @@ import { WorkbookComponent } from './workbook/workbook.component';
 import { TagsInputComponent } from './tags-input/tags-input.component';
 import { SpinnerComponent } from './spinner/spinner.component';
 import { AdminSidebarComponent } from './admin-sidebar/admin-sidebar.component';
+import { GroupSelectComponent } from './group-select/group-select.component';
 
 const components = [
   TextInputComponent,
@@ -27,7 +28,8 @@ const components = [
   TagsInputComponent,
   WorkbookComponent,
   SpinnerComponent,
-  AdminSidebarComponent
+  AdminSidebarComponent,
+  GroupSelectComponent
 ]
 
 @NgModule({

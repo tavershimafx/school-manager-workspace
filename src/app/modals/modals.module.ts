@@ -8,13 +8,15 @@ import { ConfirmSubmitModal } from './confirm-submit/confirm-submit.component';
 import { WarningDialogModal } from './warning-dialog/warning-dialog.component';
 import { NewTabDialogModal } from './newtab-dialog/newtab-dialog.component';
 import { ComponentsModule } from '@components/components.module';
+import { ChangeStatusModal } from './change-status/change-status.component';
 
 const components = [
   BaseModalComponent,
   DeleteDialogModal,
   ConfirmSubmitModal,
   WarningDialogModal,
-  NewTabDialogModal
+  NewTabDialogModal,
+  ChangeStatusModal
 ]
 
 @NgModule({
