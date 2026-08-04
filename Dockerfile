@@ -34,7 +34,7 @@ RUN rm -rf /usr/share/nginx/html/*
 # Copy built Angular files from Stage 1
 #COPY --from=build /app/dist/* /usr/share/nginx/html
 #COPY --from=build /app/dist/ /usr/share/nginx/html/
-COPY --from=build /app/dist/school-manager-portal/ /usr/share/nginx/html/
+COPY --from=build /app/dist/school-manager-workspace/ /usr/share/nginx/html/
 
 
 
