@@ -10,11 +10,11 @@ export function baseHttpInterceptor(req: HttpRequest<any>, next: HttpHandlerFn):
   const dialogService = inject(DialogService);
   const authorizeService = inject(AuthorizeService);
 
-  let k = getRootDomain(window.location.hostname);
-  let baseUrl = environment.production? `https://scmworkspace.${k}/` : environment.BASE_URL
+  // let k = getRootDomain(window.location.hostname);
+  // let baseUrl = environment.production? `https://scmworkspacebackend.${k}/` : environment.BASE_URL
 
   req = req.clone({
-    url: `${baseUrl}${req.url}`,
+    url: `${environment.BASE_URL}${req.url}`,
     setHeaders: {
         'x-app-id': window.location.hostname,
         'x-client-app': 'Admin'
