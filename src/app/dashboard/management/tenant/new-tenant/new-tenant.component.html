@@ -22,7 +22,7 @@
 
         <div class="grid grid-cols-2 gap-4">
           <!-- Email Address -->
-          <text-input label="Email Address" formControlName="superUserEmail" placeholder="admin@domain.com"
+          <text-input label="Super User Email" formControlName="superUserEmail" placeholder="admin@domain.com"
             [light]="true" [showValidation]="isSubmitting"></text-input>
 
           <!-- Status -->
@@ -30,10 +30,9 @@
           [light]="true" [showValidation]="isSubmitting"></select-input>
         </div>
 
-        <!-- Subscription -->
           <select-input label="Subscription Plan" formControlName="subscriptionId" [options]="plansDropdown()"
           [light]="true" [showValidation]="isSubmitting"></select-input>
-
+        
         <!-- Select File Zone -->
         <div class="space-y-2" (click)="openFile()" appDragDrop 
                 (fileDropped)="onFileDropped($event)">

@@ -91,4 +91,9 @@ export class TenantServices {
         return this.httpClient.delete<TaskResult<any>>(TenantRoutes.subscriptions.delete + `/${id}`).pipe(map(x => x.value))
     }
     //#endregion
+
+    //#region Miscelleneous
+    
+
+    //#endregion
 }

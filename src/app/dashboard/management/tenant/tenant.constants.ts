@@ -26,4 +26,8 @@ export const TenantRoutes = {
         update: "admin/subscription/update",
         delete: "admin/subscription/delete",
     },
+
+    misc:{
+        
+    }
 }

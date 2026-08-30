@@ -109,6 +109,32 @@ export class NewPlanComponent implements OnInit {
     }
   }
 
+  selectAll() {
+    if (this.resources) {
+      this.resources?.forEach((n, i) => {
+        n.selected = true
+        if(n.children){
+          n.children.forEach(z => {
+            z.selected = true
+          })
+        }
+      })
+    }
+  }
+
+  unSelectAll() {
+    if (this.resources) {
+      this.resources?.forEach((n, i) => {
+        n.selected = false
+        if(n.children){
+          n.children.forEach(z => {
+            z.selected = false
+          })
+        }
+      })
+    }
+  }
+
   private getResources() {
     this.tenantServices.planResources().subscribe({
       next: res => {
