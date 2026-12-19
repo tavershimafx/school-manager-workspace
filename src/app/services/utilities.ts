@@ -182,7 +182,8 @@ export function toFormData(formGroup: FormGroup): FormData {
 }
 
 export function formatMoney(x: string | Number): string {
-  return Number(x).toFixed(2).replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+  // all values returned from the server are in kobo
+  return (Number(x)/100).toFixed(2).replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
 }
 
 export function generatePagination(model: SmartTableResult<any>): Pagination[] {
@@ -492,6 +493,21 @@ export function hasLowerCase(x: string): boolean {
 
 export function hasSymbol(x: string): boolean {
   return /[^A-Za-z0-9\s]/.test(x); // \s ignores whitespace
+}
+
+export function formatLargeMoney(val: number | string | null): string {
+  let num = Number(val)
+  if (num == 0 || Number.isNaN(val)) return '0'
+
+  num = num / 100
+  if (num >= 1_000_000_000)
+    return (num / 1_000_000_000).toFixed(2).replace(/\.0$/, '') + 'B';
+  else if (num >= 1_000_000)
+    return (num / 1_000_000).toFixed(2).replace(/\.0$/, '') + 'M';
+  else if (num >= 1_000)
+    return (num / 1_000).toFixed(2).replace(/\.0$/, '') + 'K';
+  else
+    return num.toFixed(0);
 }
 
 declare global{

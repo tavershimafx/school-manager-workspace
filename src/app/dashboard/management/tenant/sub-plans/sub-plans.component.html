@@ -53,7 +53,7 @@
                 <span class="text-[11px] font-medium px-2 py-1 rounded-full" [badge]="item.status">{{item.status}}</span>
             </td>
             <td class="px-4 py-3 text-[11px] text-on-surface-variant">{{item.description}}</td>
-            <td class="px-4 py-3 text-[11px] text-on-surface-variant">{{item.unitCost}}</td>
+            <td class="px-4 py-3 text-[11px] text-on-surface-variant">{{item.unitCost | money}}</td>
             <td class="px-4 py-3">
               <div class="flex items-center gap-1 transition-opacity">
                 <button routerLink="/dashboard/mgmt/tenants/edit-plan" [queryParams]="{id: item.id}"

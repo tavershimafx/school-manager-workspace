@@ -12,6 +12,12 @@
       <select-input [options]="statuses()" label="Status" formControlName="status"
         [showValidation]="isSubmitting"></select-input>
 
+      <text-input label="Cost Per Student" placeholder="e.g. 1000" formControlName="unitCost"
+        [showValidation]="isSubmitting" [light]="true" type="money"></text-input>
+
+      <select-input [options]="accounts" label="Settlement Account" formControlName="payoutAccountId"
+        [showValidation]="isSubmitting"></select-input>
+
       <div class="md:col-span-2 space-y-2">
         <label
           class="block text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Description</label>
