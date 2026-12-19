@@ -54,3 +54,27 @@ export interface SubscriptionForm{
   endDate: Date
   status: string
 }
+
+export interface ISessionDto extends IModelBase{
+  name: string
+  index: number
+  status: string
+  startDate?: Date
+  endDate?: Date
+}
+
+export interface PayoutAccountDto extends IModelBase{
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  bankCode: string;
+  status: string
+}
+
+export interface PayoutDto extends IModelBase{
+  accountName: string;
+  accountNumber: string;
+  bankName: string;
+  amount: number;
+  payoutStatus: string
+}

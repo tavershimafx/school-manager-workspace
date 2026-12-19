@@ -1,0 +1,60 @@
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-lowest gap-4">
+  <div class="flex items-center gap-4 flex-1">
+    <div class="relative w-full max-w-sm">
+      <span
+        class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[16px]">filter_list</span>
+      <input [ngModel]="queryForm.query" (ngModelChange)="search($event)" [ngModelOptions]="{standalone: true}"
+        class="w-full bg-surface-container-low border border-outline-variant/30 rounded-sm text-xs py-1.5 pl-9 pr-4 focus:ring-1 focus:ring-primary outline-none"
+        placeholder="Search payment accounts (e.g. status:active, name)..." type="text" />
+    </div>
+    <!-- <button
+      class="flex items-center gap-1.5 px-3 py-1.5 bg-surface-container-high hover:bg-surface-dim rounded-sm transition-colors">
+      <span class="material-symbols-outlined text-[16px]">file_download</span>
+      <span class="text-[11px] font-medium uppercase tracking-tight">Export CSV</span>
+    </button> -->
+  </div>
+  <button (click)="newAccount()"
+    class="flex items-center gap-2 px-4 py-1.5 bg-primary hover:bg-primary-container text-white rounded-sm shadow-sm transition-all active:scale-95">
+    <span class="material-symbols-outlined text-[18px]">add</span>
+    <span class="text-xs font-semibold">Add Account</span>
+  </button>
+</div>
+
+<!-- Content Canvas -->
+<div class="flex-1 overflow-auto p-4">
+  <div class="bg-surface-container-lowest rounded-sm border border-outline-variant/20 shadow-sm overflow-hidden">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-surface-container-low border-b border-outline-variant/30">
+          <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Account Name</th>
+          <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Account Number</th>
+          <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Status
+          <th class="px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-on-surface-variant w-24">
+            Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        @for (item of ssd; track item.id) {
+          <tr class="hover:bg-primary-fixed/30 transition-colors group">
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold">{{item.accountName}}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3 text-[11px] text-on-surface-variant">{{item.accountNumber}}</td>
+            <td class="px-4 py-3">
+                <span class="text-[11px] font-medium px-2 py-1 rounded-full" [badge]="item.status">{{item.status}}</span>
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-1 transition-opacity">
+                <button (click)="showEdit(item.accountName, item.id, false)"
+                class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant"><span
+                    class="material-symbols-outlined text-[16px]">edit</span></button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

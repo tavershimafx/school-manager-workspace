@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DialogService } from '@services/dialog-service';
 import { TenantServices } from '../tenant.services';
 import { Store } from '@ngrx/store';
-import { selectEntityStatuses, selectPlansDropdown } from '../../store/management.selectors';
+import { selectEntityStatuses, selectPlansDropdown, selectSessionsDropdown, selectTerms } from '../../store/management.selectors';
 
 @Component({
   selector: 'new-tenant',
@@ -14,7 +14,9 @@ import { selectEntityStatuses, selectPlansDropdown } from '../../store/managemen
 export class NewTenantModal implements OnInit {
   private readonly store = inject(Store);
   statuses = this.store.selectSignal(selectEntityStatuses)
+  terms = this.store.selectSignal(selectTerms)
   plansDropdown = this.store.selectSignal(selectPlansDropdown)
+  sessions = this.store.selectSignal(selectSessionsDropdown)
   @Input() data?: any
 
   isLoading = false
@@ -30,6 +32,8 @@ export class NewTenantModal implements OnInit {
     "status": new FormControl("", Validators.compose([Validators.required])),
     "superUserEmail": new FormControl("", Validators.compose([Validators.required])),
     "primaryDomain": new FormControl("", Validators.compose([Validators.required])),
+    "schoolTerm": new FormControl("", Validators.compose([Validators.required])),
+    "schoolYearId": new FormControl("", Validators.compose([Validators.required])),
     "address": new FormControl(""),
     "subscriptionId": new FormControl(""),
     "logoFile": new FormControl("")

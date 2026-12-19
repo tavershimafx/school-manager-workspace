@@ -33,6 +33,17 @@
           <select-input label="Subscription Plan" formControlName="subscriptionId" [options]="plansDropdown()"
           [light]="true" [showValidation]="isSubmitting"></select-input>
         
+
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Email Address -->
+          <select-input label="Session" formControlName="schoolYearId" [options]="sessions()"
+            [light]="true" [showValidation]="isSubmitting"></select-input>
+
+          <!-- Status -->
+          <select-input label="Term" formControlName="schoolTerm" [options]="terms()"
+          [light]="true" [showValidation]="isSubmitting"></select-input>
+        </div>
+
         <!-- Select File Zone -->
         <div class="space-y-2" (click)="openFile()" appDragDrop 
                 (fileDropped)="onFileDropped($event)">

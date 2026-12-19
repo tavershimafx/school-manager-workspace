@@ -18,3 +18,10 @@ export const selectSubPlansLoaded = createSelector(selectSubPlans, (options) => 
 export const selectPlansDropdown = createSelector(managementSelector, (state) => state.subPlansDropdown);
 export const selectPlansDropdownLoaded = createSelector(selectSubPlans, (options) => options !== null);
 
+
+export const selectSessions = createSelector(managementSelector, (state) => state?.sessions);
+export const selectSessionsLoaded = createSelector(selectSessions, (sessions) => sessions !== null);
+export const selectSessionsDropdown = createSelector(managementSelector, (state) => state?.sessionsDropdown);
+
+export const selectTerms = createSelector(managementSelector, (state) => state?.terms);
+export const selectTermsLoaded = createSelector(selectTerms, (terms) => terms !== null);

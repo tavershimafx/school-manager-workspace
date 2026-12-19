@@ -17,5 +17,7 @@ export const ManagementResolver: ResolveFn<boolean> = (route: ActivatedRouteSnap
 
   store.dispatch(ManagementActions.loadEntityStatus())
   store.dispatch(ManagementActions.loadSubPlans())
+    store.dispatch(ManagementActions.loadSessions());
+    store.dispatch(ManagementActions.loadTerms());
   return true
 };
