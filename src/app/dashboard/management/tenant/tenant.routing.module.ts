@@ -6,6 +6,8 @@ import { SubscriptionComponent } from './subscription/subscription.component';
 import { DashNavComponent } from './dash-nav/dash-nav.component';
 import { SubPlansComponent } from './sub-plans/sub-plans.component';
 import { NewPlanComponent } from './new-plan/new-plan.component';
+import { SchoolYearsComponent } from './school-years/school-years.component';
+import { PayoutAccountsComponent } from './payout-accounts/payout-accounts.component';
 
 const routes: Routes = [
     { path: "", component: TenantsComponent },
@@ -16,6 +18,8 @@ const routes: Routes = [
     { path: "new-plan", component: NewPlanComponent },
     { path: "edit-plan", component: NewPlanComponent },
     { path: "addons", component: AddonComponent },
+    { path: "school-years", component: SchoolYearsComponent },
+    { path: "payout-accounts", component: PayoutAccountsComponent },
 ]
 
 @NgModule({

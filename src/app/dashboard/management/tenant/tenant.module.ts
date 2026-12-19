@@ -17,6 +17,10 @@ import { ComponentsModule } from "@components/components.module";
 import { SubPlansComponent } from './sub-plans/sub-plans.component';
 import { NewPlanComponent } from './new-plan/new-plan.component';
 import { ResetPasswordModal } from './modals/reset-pass/reset-pass.component';
+import { PayoutAccountsComponent } from './payout-accounts/payout-accounts.component';
+import { SchoolYearsComponent } from './school-years/school-years.component';
+import { NewSessionModal } from './modals/new-session/new-session.component';
+import { NewPayAccountModal } from './modals/new-payaccount/new-payaccount.component';
 
 const components = [
   AddonComponent,
@@ -28,7 +32,11 @@ const components = [
   TenantsComponent,
   SubPlansComponent,
   NewPlanComponent,
-  ResetPasswordModal
+  SchoolYearsComponent,
+  PayoutAccountsComponent,
+  ResetPasswordModal,
+  NewSessionModal,
+  NewPayAccountModal
 ]
 
 @NgModule({

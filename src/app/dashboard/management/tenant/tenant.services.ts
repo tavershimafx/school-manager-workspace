@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http"
 import { Injectable } from "@angular/core"
 import { IKeyValue, QueryForm, SmartTableResult, TaskResult } from "@models/app.models"
 import { map, Observable } from "rxjs"
-import { SchoolListDto, SubPlanForm, SubscriptionList } from "./tenant.models"
+import { ISessionDto, PayoutAccountDto, PayoutDto, SchoolListDto, SubPlanForm, SubscriptionList } from "./tenant.models"
 import { TenantRoutes } from "./tenant.constants"
 
 
@@ -42,6 +42,33 @@ export class TenantServices {
         return this.httpClient.delete<TaskResult<any>>(TenantRoutes.schools.delete + `/${id}`).pipe(map(x => x.value))
     }
     //#endregion
+
+    //#region sessions
+
+    getSessions(): Observable<any> {
+        return this.httpClient.get<TaskResult<any>>(TenantRoutes.sessions.all).pipe(map(x => x.value))
+    }
+
+
+    findSession(id: any): Observable<ISessionDto> {
+        return this.httpClient.get<TaskResult<ISessionDto>>(TenantRoutes.sessions.find + `/${id}`).pipe(map(x => x.value))
+    }
+
+    addSession(data: any): Observable<any> {
+        return this.httpClient.post<TaskResult<any>>(TenantRoutes.sessions.add, data).pipe(map(x => x.value))
+    }
+
+    updateSession(data: any): Observable<any> {
+        return this.httpClient.put<TaskResult<any>>(TenantRoutes.sessions.update, data).pipe(map(x => x.value))
+    }
+
+    deleteSession(id: any): Observable<any> {
+        return this.httpClient.delete<TaskResult<any>>(TenantRoutes.sessions.delete + `/${id}`).pipe(map(x => x.value))
+    }
+
+    getTerms(): Observable<IKeyValue[]> {
+        return this.httpClient.get<TaskResult<IKeyValue[]>>(TenantRoutes.sessions.terms).pipe(map(x => x.value))
+    }
 
     //#region Subscription plans
     getPlan(id: any): Observable<SubPlanForm> {
@@ -90,5 +117,41 @@ export class TenantServices {
     deleteSubscription(id: any): Observable<any> {
         return this.httpClient.delete<TaskResult<any>>(TenantRoutes.subscriptions.delete + `/${id}`).pipe(map(x => x.value))
     }
+    //#endregion
+
+    //#region payout accounts
+    getPayoutAccounts(q: QueryForm): Observable<SmartTableResult<PayoutAccountDto>> {
+        return this.httpClient.get<TaskResult<SmartTableResult<PayoutAccountDto>>>(TenantRoutes.payoutAccount.search + `/?print=false&q=${q.query}&para=${q.para}&p=${q.page}&s=${q.size}`).pipe(map(x => x.value))
+    }
+
+    createPayoutAccount(data:any): Observable<any> {
+        return this.httpClient.post<TaskResult<any>>(TenantRoutes.payoutAccount.create, data).pipe(map(x => x.value))
+    }
+
+    payoutHistory(q: QueryForm): Observable<SmartTableResult<PayoutDto>> {
+        return this.httpClient.get<TaskResult<SmartTableResult<PayoutDto>>>(TenantRoutes.payoutAccount.history + `/?q=${q.query}&para=${q.para}&p=${q.page}&s=${q.size}`).pipe(map(x => x.value))
+    }
+
+    printPayoutHistory(q: QueryForm): Observable<any> {
+        return this.httpClient.get(TenantRoutes.payoutAccount.printHistory + `/?print=false&q=${q.query}&para=${q.para}&p=${q.page}&s=${q.size}`, { responseType: "blob", observe: "response" })
+    }
+
+    changePayoutAccountStatus(id: number, enable: boolean): Observable<any> {
+        return this.httpClient.put<TaskResult<any>>(TenantRoutes.payoutAccount.changeStatus + `/?id=${id}&en=${enable}`, {}).pipe(map(x => x.value))
+    }
+
+    getBanks(): Observable<IKeyValue[]> {
+        return this.httpClient.get<TaskResult<IKeyValue[]>>(TenantRoutes.payoutAccount.getBanks).pipe(map(x => x.value))
+    }
+
+    nameInquiry(id: any, acct: string): Observable<any> {
+        return this.httpClient.get<TaskResult<IKeyValue[]>>(TenantRoutes.payoutAccount.nameInquiry + `?id=${id}&acct=${acct}`).pipe(map(x => x.value))
+    }
+
+    //#endregion
+
+    //#region Miscelleneous
+    
+
     //#endregion
 }

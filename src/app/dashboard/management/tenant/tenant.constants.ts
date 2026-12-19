@@ -26,4 +26,29 @@ export const TenantRoutes = {
         update: "admin/subscription/update",
         delete: "admin/subscription/delete",
     },
+
+    // sessions
+    sessions:{
+        find: "admin/school-years/find",
+        changeStatus: "admin/school-years/update-term-status",
+        all: "admin/school-years/all",
+        add: "admin/school-years/add",
+        update: "admin/school-years/update",
+        delete: "admin/school-years/delete",
+        terms: "admin/school-years/terms",
+    },
+        payoutAccount:{
+            search: "admin/settlement/accounts",
+            find: "admin/settlement/find",
+            create: "admin/settlement/add-account",
+            changeStatus: "admin/settlement/change-status",
+            history: "admin/settlement/history",
+            printHistory: "admin/settlement/print-history",
+            getBanks: "admin/settlement/get-banks",
+            nameInquiry: "admin/settlement/name-inquiry",
+        },
+
+    misc:{
+        
+    }
 }

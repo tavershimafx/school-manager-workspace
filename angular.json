@@ -88,7 +88,7 @@
             }
           },
           "defaultConfiguration": "development","options": {
-            "port": 49755
+            "port": 4975
           }
         },
         "test": {

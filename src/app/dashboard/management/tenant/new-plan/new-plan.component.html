@@ -27,8 +27,8 @@
           Assign Resources to plan
         </label>
         <div class="flex items-center space-x-4">
-          <button class="text-[0.6875rem] text-primary hover:underline">Check All</button>
-          <button class="text-[0.6875rem] text-on-surface-variant hover:underline">Uncheck All</button>
+          <button class="text-[0.6875rem] text-primary hover:underline" type="button" (click)="selectAll()">Check All</button>
+          <button class="text-[0.6875rem] text-on-surface-variant hover:underline" type="button" (click)="unSelectAll()">Uncheck All</button>
         </div>
       </div>
       <div class="border border-outline-variant/20 rounded overflow-hidden">
