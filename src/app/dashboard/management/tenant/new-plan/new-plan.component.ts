@@ -7,6 +7,8 @@ import { TenantServices } from '../tenant.services';
 import { ScmResourceListDto, SubPlanForm } from '../tenant.models';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ManagementActions } from '../../store/management.actions';
+import { numberValidator } from '@validators/app.validators';
+import { IKeyValue, QueryForm } from '@models/app.models';
 
 @Component({
   selector: 'new-plan',
@@ -23,13 +25,15 @@ export class NewPlanComponent implements OnInit {
   isSubmitting = false
   resources: Array<ScmResourceListDto> | null = []
   subPlan?: SubPlanForm
+  accounts: IKeyValue[] = []
 
   planForm: FormGroup = new FormGroup({
     "id": new FormControl("0"),
     "name": new FormControl("", Validators.compose([Validators.required])),
     "description": new FormControl(""),
     "status": new FormControl("", Validators.compose([Validators.required])),
-    "unitCost": new FormControl(""),
+    "payoutAccountId": new FormControl("", Validators.compose([Validators.required])),
+    "unitCost": new FormControl("", Validators.compose([Validators.required, numberValidator(), Validators.min(0)])),
   })
 
   constructor(private dialogService: DialogService, private tenantServices: TenantServices,
@@ -45,6 +49,7 @@ export class NewPlanComponent implements OnInit {
   ngOnInit(): void {
     this.getResources()
     this.getPlan()
+    this.getAccounts()
   }
 
   private filterEmpties(): ScmResourceListDto[] {
@@ -103,6 +108,7 @@ export class NewPlanComponent implements OnInit {
         next: res => {
           this.subPlan = res
           this.planForm.patchValue(res)
+          this.planForm.patchValue({unitCost: Number(res.unitCost) / 100})
           this.setResources()
         }
       })
@@ -160,5 +166,14 @@ export class NewPlanComponent implements OnInit {
         }
       })
     }
+  }
+
+  private getAccounts() {
+    let queryForm = new QueryForm()
+    this.tenantServices.getPayoutAccounts(queryForm).subscribe({
+      next: res => {
+        this.accounts = res?.items.map(v => ({ key: v.id, value: v.accountName, meta: v.accountNumber}))
+      }
+    })
   }
 }

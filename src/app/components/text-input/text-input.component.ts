@@ -44,7 +44,7 @@ export class TextInputComponent implements ControlValueAccessor {
   /**
    * The type of input control
    */
-  @Input("type") type: "text" | "password" | "number" | "phone" | "email" | "file" | "date" | "datetime-local" = "text"
+  @Input("type") type: "text" | "password" | "number" | "phone" | "email" | "file" | "date" | "datetime-local" | "money" = "text"
 
   /**
    * The placeholder for the input
@@ -96,7 +96,12 @@ export class TextInputComponent implements ControlValueAccessor {
   //set accessor including call the onchange callback
   set value(v: any) {
     if (v !== this.innerValue) {
-      this.innerValue = v;
+        this.innerValue = v;
+      // if(this.type == "money"){
+      //   this.innerValue = (Number(v)/100);
+      // }else{
+      // }
+      
       this.onChangeCallback(v);
       if (this.svl) { this.showVal = !this.controlDir.valid }
       else { this.showVal = false }

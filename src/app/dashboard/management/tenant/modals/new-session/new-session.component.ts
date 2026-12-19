@@ -17,7 +17,7 @@ export class NewSessionModal implements OnInit {
   isSubmitting = false
 
   form: FormGroup = new FormGroup({
-    "id": new FormControl(""),
+    "id": new FormControl("0"),
     "name": new FormControl("", Validators.compose([Validators.required])),
   })
 

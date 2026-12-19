@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from "@angular/core";
-import { formatMoney, getInitials, toSentenceCase } from "@services/utilities";
+import { formatLargeMoney, formatMoney, getInitials, toSentenceCase } from "@services/utilities";
 //import { UtilityFunctions } from "@services/functions";
 
 const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
@@ -75,6 +75,24 @@ export class MoneyPipe implements PipeTransform{
 
         if (typeof(value) === 'string' || typeof(value) === 'number'){
             return `₦${formatMoney(value)}`
+        }
+
+        return value
+    }
+}
+
+@Pipe({
+    name: "largemoney",
+    standalone: false
+})
+export class LargeMoneyPipe implements PipeTransform{
+
+    transform(value: any) {
+        if (value == null || value == undefined)
+            return "₦0.00"
+
+        if (typeof(value) === 'string' || typeof(value) === 'number'){
+            return `₦${formatLargeMoney(value)}`
         }
 
         return value
